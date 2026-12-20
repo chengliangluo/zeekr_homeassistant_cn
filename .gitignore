@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# 本地开发数据：含真实 token / 车辆位置等隐私信息，切勿提交
+dev/jwt_token.txt
+dev/status_payload.json
+dev/dump.txt
+dev/dump2.txt
+dev/flows.json
+flows.json
+
+# 其他
+*.log
+.venv/
+venv/

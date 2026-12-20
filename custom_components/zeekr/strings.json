@@ -1,0 +1,105 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "极氪登录方式",
+        "description": "选择登录方式",
+        "data": {
+          "auth_method": "登录方式"
+        }
+      },
+      "reauth_confirm": {
+        "title": "重新认证",
+        "description": "登录已失效，请重新选择登录方式",
+        "data": {
+          "auth_method": "登录方式"
+        }
+      },
+      "sms_phone": {
+        "title": "手机号",
+        "description": "输入极氪账号手机号，将发送短信验证码（注意：短信登录会使其他设备下线，建议使用共享车辆的小号）",
+        "data": {
+          "phone": "手机号",
+          "skip_send": "我已收到过验证码，直接输入"
+        }
+      },
+      "sms_code": {
+        "title": "验证码",
+        "description": "输入收到的短信验证码",
+        "data": {
+          "sms_code": "短信验证码"
+        }
+      },
+      "token": {
+        "title": "jwtToken",
+        "description": "粘贴从极氪APP抓包获取的 jwtToken（来自登录接口 {url} 的返回）",
+        "data": {
+          "token": "jwtToken"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "该账号已配置",
+      "no_vehicles": "账号下没有可用的车辆",
+      "vehicle_list_failed": "获取车辆列表失败",
+      "reauth_successful": "重新认证成功"
+    },
+    "error": {
+      "invalid_token": "Token 校验失败",
+      "login_failed": "登录失败",
+      "sms_failed": "验证码发送失败"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "极氪选项",
+        "description": "设置后台自动刷新间隔（关闭则仅在点击「立即刷新」按钮或调用 zeekr.refresh 服务时拉取数据）",
+        "data": {
+          "scan_interval": "后台自动刷新间隔"
+        }
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "refresh": { "name": "立即刷新" }
+    },
+    "sensor": {
+      "raw": { "name": "原始状态数据" },
+      "battery_level": { "name": "电池电量" },
+      "range": { "name": "续航里程" },
+      "odometer": { "name": "总里程" },
+      "interior_temperature": { "name": "车内温度" },
+      "exterior_temperature": { "name": "车外温度" },
+      "tire_pressure_fl": { "name": "左前胎压" },
+      "tire_pressure_fr": { "name": "右前胎压" },
+      "tire_pressure_rl": { "name": "左后胎压" },
+      "tire_pressure_rr": { "name": "右后胎压" },
+      "tire_temp_fl": { "name": "左前胎温" },
+      "tire_temp_fr": { "name": "右前胎温" },
+      "tire_temp_rl": { "name": "左后胎温" },
+      "tire_temp_rr": { "name": "右后胎温" },
+      "speed": { "name": "车速" },
+      "charging_power": { "name": "充电功率" },
+      "avg_power_consumption": { "name": "平均电耗" },
+      "window_fl": { "name": "左前车窗" },
+      "window_fr": { "name": "右前车窗" },
+      "window_rl": { "name": "左后车窗" },
+      "window_rr": { "name": "右后车窗" }
+    },
+    "binary_sensor": {
+      "door_locked": { "name": "车锁" },
+      "charging": { "name": "充电中" },
+      "plugged_in": { "name": "充电枪已连接" },
+      "engine_running": { "name": "车辆电源开启" },
+      "tire_warning": { "name": "胎压报警" },
+      "door_driver_open": { "name": "左前门" },
+      "door_passenger_open": { "name": "右前门" },
+      "door_driver_rear_open": { "name": "左后门" },
+      "door_passenger_rear_open": { "name": "右后门" },
+      "trunk_open": { "name": "后备箱" },
+      "hood_open": { "name": "前机盖" }
+    }
+  }
+}
