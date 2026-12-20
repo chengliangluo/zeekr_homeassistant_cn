@@ -13,19 +13,34 @@
 - 车锁、充电中、充电枪已连接、车辆电源、胎压报警、四门/后备箱/前机盖（binary sensor）
 - 一个「原始状态数据」诊断实体，用于对照真实字段名微调映射
 
-## 安装（NAS Docker 部署）
+## 安装
 
-HA 的 config 目录是 Docker 挂载的卷（例如 `/volume1/docker/homeassistant/config`），
-把本目录下的 `custom_components/zeekr` 整个文件夹复制进去：
+要求：Home Assistant（任意安装方式：HA OS / Supervised / Container / Core），建议使用最新稳定版。
+
+### 方式一：HACS（推荐）
+
+1. HACS → 集成 → 右上角菜单 → 自定义存储库
+2. 添加 `https://github.com/chengliangluo/zeekr_homeassistant_cn`，类别选「集成」
+3. 搜索「Zeekr」安装
+4. 重启 Home Assistant
+
+### 方式二：手动安装
+
+把本仓库的 `custom_components/zeekr` 整个文件夹复制到你 HA 配置目录下的 `custom_components/` 中：
 
 ```text
-<你的HA config 目录>/
+<HA 配置目录>/
 └── custom_components/
     └── zeekr/
 ```
 
-- NAS 开了 Samba 共享的话，直接在共享盘里粘贴即可
-- 复制后重启 Home Assistant（`docker restart homeassistant`）
+`<HA 配置目录>` 因安装方式而异，例如：
+
+- HA OS / Supervised：`/config`
+- Container（Docker）：容器里挂载为 `/config` 的那个目录
+- Core：`~/.homeassistant`
+
+复制后重启 Home Assistant。
 
 ## 配置
 
